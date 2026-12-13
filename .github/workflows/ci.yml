@@ -45,9 +45,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy misconfiguration scan
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: config
-          scan-ref: .
-          severity: HIGH,CRITICAL
-          exit-code: "1"
+        run: |
+          docker run --rm -v "$PWD:/src" aquasec/trivy:latest config \
+            --severity HIGH,CRITICAL --exit-code 1 /src
