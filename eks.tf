@@ -61,8 +61,11 @@ resource "aws_eks_cluster" "this" {
   vpc_config {
     subnet_ids              = aws_subnet.private[*].id
     endpoint_private_access = true
-    endpoint_public_access  = var.endpoint_public_access
-    public_access_cidrs     = var.endpoint_public_access ? var.public_access_cidrs : null
+    # Off by default. When enabled, a CIDR allow list is required and 0.0.0.0/0 is rejected
+    # (see the precondition below and the public_access_cidrs validation).
+    #trivy:ignore:AVD-AWS-0040
+    endpoint_public_access = var.endpoint_public_access
+    public_access_cidrs    = var.endpoint_public_access ? var.public_access_cidrs : null
   }
 
   encryption_config {
