@@ -50,7 +50,7 @@ flowchart TB
 
 ```hcl
 module "eks" {
-  source = "github.com/ChaminduAttanayaka/terraform-aws-eks-baseline?ref=v1.0.0"
+  source = "github.com/ChaminduAttanayaka/terraform-aws-eks-baseline?ref=main"
 
   name               = "platform-dev"
   kubernetes_version = "1.31"
@@ -74,6 +74,8 @@ module "eks" {
   tags = { Environment = "dev" }
 }
 ```
+
+Pin `ref` to a release tag (for example `?ref=v1.0.0`) once one is published, so module upgrades are deliberate.
 
 Then configure `kubectl`:
 
